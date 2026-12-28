@@ -77,7 +77,10 @@ androidComponents {
 
 android {
     namespace = "com.commutescout.drive"
-    compileSdk = 37
+    // Compose 1.13 needs the 37.1 minor release to compile against.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.commutescout.drive"
